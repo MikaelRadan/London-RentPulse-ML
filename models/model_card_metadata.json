@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0.0",
+  "project": "London-RentPulse-ML",
+  "feature_stage": "Stage E (Deployable)",
+  "n_train_listings": 47214,
+  "n_test_listings": 11757,
+  "n_features_out": 115,
+  "architecture": {
+    "type": "Weighted 3-Engine Tuned GBDT Log-Space Ensemble",
+    "members": [
+      "XGBoost (Tuned)",
+      "LightGBM (Tuned)",
+      "CatBoost (Tuned)"
+    ],
+    "weights_log_space": {
+      "XGBoost (Tuned)": 0.44,
+      "LightGBM (Tuned)": 0.2,
+      "CatBoost (Tuned)": 0.36
+    },
+    "post_expm1_mean_calib_alpha": 1.0723,
+    "conformal_intervals": {
+      "selected_method": "Multiplicative (Log-Space)",
+      "base_point_model": "Ensemble: Weighted GBDT (Log)",
+      "q_log_80": 0.413159,
+      "q_log_90": 0.556852,
+      "q_gbp_80_ref": 82.33,
+      "q_gbp_90_ref": 134.4,
+      "oof_cov_80_pct": 80.0,
+      "oof_cov_90_pct": 89.98,
+      "tier_90_gap_additive_pct": 29.22,
+      "tier_90_gap_multiplicative_pct": 2.01
+    },
+    "locked_hyperparameters": {
+      "LightGBM (Tuned)": {
+        "n_estimators": 1000,
+        "learning_rate": 0.03,
+        "num_leaves": 63,
+        "min_child_samples": 35,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.7,
+        "reg_alpha": 0.5,
+        "reg_lambda": 5.0,
+        "n_jobs": -1,
+        "random_state": 13,
+        "verbosity": -1
+      },
+      "XGBoost (Tuned)": {
+        "n_estimators": 1000,
+        "learning_rate": 0.03,
+        "grow_policy": "lossguide",
+        "max_leaves": 63,
+        "max_depth": 0,
+        "min_child_weight": 25,
+        "subsample": 0.8,
+        "colsample_bytree": 0.7,
+        "reg_alpha": 0.5,
+        "reg_lambda": 5.0,
+        "tree_method": "hist",
+        "n_jobs": -1,
+        "random_state": 13,
+        "verbosity": 0
+      },
+      "CatBoost (Tuned)": {
+        "iterations": 1200,
+        "learning_rate": 0.035,
+        "depth": 8,
+        "l2_leaf_reg": 8.0,
+        "random_strength": 1.0,
+        "bootstrap_type": "Bernoulli",
+        "subsample": 0.8,
+        "rsm": 0.75,
+        "random_seed": 13,
+        "thread_count": -1,
+        "allow_writing_files": false,
+        "verbose": 0
+      }
+    }
+  },
+  "validation_metrics_5fold_group_cv": {
+    "weighted_log_median": {
+      "rmse_gbp": 116.62,
+      "rmse_std_gbp": 10.06,
+      "mae_gbp": 61.47,
+      "r2": 0.612,
+      "rmsle": 0.3698
+    },
+    "weighted_mean_calibrated": {
+      "rmse_gbp": 115.34,
+      "rmse_std_gbp": 9.6,
+      "mae_gbp": 63.5,
+      "r2": 0.6204,
+      "rmsle": 0.3758
+    }
+  },
+  "sealed_test_metrics_unseen_hosts": {
+    "weighted_log_median": {
+      "rmse_gbp": 108.15,
+      "mae_gbp": 57.09,
+      "r2": 0.6059,
+      "rmsle": 0.3626,
+      "mape_pct": 26.99,
+      "mean_bias_gbp": -10.04
+    },
+    "weighted_mean_calibrated": {
+      "rmse_gbp": 108.45,
+      "mae_gbp": 60.06,
+      "r2": 0.6038,
+      "rmsle": 0.3712,
+      "mape_pct": 30.31,
+      "mean_bias_gbp": 4.41
+    },
+    "conformal_coverage_pct": {
+      "pi_80_nominal": 80.0,
+      "pi_80_empirical": 80.96,
+      "pi_90_nominal": 90.0,
+      "pi_90_empirical": 90.58
+    }
+  },
+  "fairness_and_limitations": {
+    "boroughs_audited": 32,
+    "median_borough_rmsle": 0.3538,
+    "median_borough_cov90_pct": 90.3,
+    "known_high_variance_segment": "Hotel room (n=15 in sealed Test; display cautionary note in API UI)"
+  },
+  "serving_contract": {
+    "primary_point_field": "pred_median_gbp (optimal MAE/RMSLE & sealed Test #1 RMSE)",
+    "expected_mean_field": "pred_mean_gbp (Jensen-corrected mean estimate)",
+    "interval_fields": [
+      "pi80_lo_gbp",
+      "pi80_hi_gbp",
+      "pi90_lo_gbp",
+      "pi90_hi_gbp"
+    ],
+    "measured_single_row_latency_ms": 23.7
+  },
+  "artifacts_sha256": {
+    "models/london_rentpulse_champion.joblib": "93e893894905bc234e64228ad40196ff7b2e1770eb60d63eca6e6cb89cbe4424",
+    "models/borough_context_lookup.json": "52c1837388c28b8b18d0b75d9a644ae661e8b56684f5527a26e7006d1a89e4d7",
+    "models/golden_test_vectors.json": "a14d0b4a1d4826e2f720a905524bb82b71941ad272e79baefab906235c6fd057"
+  }
+}

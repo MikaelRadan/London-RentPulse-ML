@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>London RentPulse ML — Geospatial Pricing &amp; Conformal Studio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <!-- Anti-Cache Version Lock v3.0 -->
+  <link rel="stylesheet" href="/static/styles.css?v=3.0" />
+</head>
+<body>
+  <!-- Ambient Background Glow -->
+  <div class="ambient-glow ambient-glow-1"></div>
+  <div class="ambient-glow ambient-glow-2"></div>
+
+  <!-- Floating Pill Top Navigation Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-shell">
+        <img
+          src="/static/assets/MR_logo_clean.png"
+          alt="MR Logo"
+          class="brand-logo"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <div class="logo-fallback" style="display:none;">MR</div>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title">🏙️ London RentPulse <span class="badge-ml">ML v3</span></div>
+        <div class="brand-sub">
+          <span class="pulse-dot"></span>
+          <span id="live-status-text">3-Engine GBDT · Sealed Test £108.15</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="pill-nav" role="tablist">
+      <button class="nav-pill active" data-tab="map">
+        <i data-lucide="radar"></i>
+        <span>Live Map</span>
+      </button>
+      <button class="nav-pill" data-tab="studio">
+        <i data-lucide="sliders-horizontal"></i>
+        <span>Price Studio</span>
+      </button>
+      <button class="nav-pill" data-tab="whatif">
+        <i data-lucide="sparkles"></i>
+        <span>What-If Lab</span>
+      </button>
+      <button class="nav-pill" data-tab="analytics">
+        <i data-lucide="bar-chart-3"></i>
+        <span>Analytics</span>
+      </button>
+      <button class="nav-pill" data-tab="guide">
+        <i data-lucide="book-open"></i>
+        <span>Guide</span>
+      </button>
+    </nav>
+
+    <div class="topbar-right">
+      <a href="/docs" target="_blank" class="api-chip" title="Open FastAPI Swagger Documentation">
+        <i data-lucide="terminal"></i>
+        <span>⚡ API Docs</span>
+        <span class="latency-pill" id="global-latency">35 ms</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+
+    <!-- ===================================================================
+         TAB 1: LIVE GEOSPATIAL MAP (WATERMARK-FREE DARK OSM + 4 DISTINCT LAYERS)
+         =================================================================== -->
+    <section id="tab-map" class="tab-panel active map-panel">
+      <div id="london-map"></div>
+
+      <!-- Left Floating Glass Panel: London Network Overview -->
+      <aside class="glass-card spotlight map-float-left">
+        <div class="panel-header">
+          <div>
+            <span class="live-chip"><span class="pulse-dot sm"></span> 🛰️ Live Network</span>
+            <h1 class="panel-hero-title">London Market Pulse</h1>
+            <p class="panel-subtitle">58,971 listings · 32 official boroughs · ONS &amp; MPS fused</p>
+          </div>
+        </div>
+
+        <div class="mini-kpi-block">
+          <div class="mini-kpi-label" id="map-metric-title">💷 Benchmark 1-Bed Nightly Rate</div>
+          <div class="mini-kpi-row">
+            <span class="mini-kpi-value mono" id="map-metric-hero">£123</span>
+            <span class="delta-badge teal" id="map-metric-badge">🛡️ 90.6% PI Cov</span>
+          </div>
+          <div class="mini-kpi-hint" id="map-metric-sub">Across 32 boroughs (Stage E · 115 features)</div>
+        </div>
+
+        <div class="section-label-row">
+          <span class="section-label" id="top5-title">🏆 Top 5 Priciest (1-Bed)</span>
+          <span class="section-hint">Click to fly</span>
+        </div>
+        <div id="map-top5-list" class="rank-bars"></div>
+
+        <div class="section-label-row" style="margin-top: 14px;">
+          <span class="section-label">📊 32-Borough Spread</span>
+          <span class="section-hint mono" id="dist-range-label">Min – Max</span>
+        </div>
+        <div id="map-dist-chart" class="mini-chart-box"></div>
+      </aside>
+
+      <!-- Right Floating Glass Panel: Active Borough Inspector + Direct 32-Borough Picker -->
+      <aside class="glass-card spotlight map-float-right">
+        <div class="inspector-head">
+          <div>
+            <div class="inspector-kicker">
+              <i data-lucide="map-pin"></i>
+              <span>📍 Borough Inspector</span>
+            </div>
+            <h2 id="insp-name" class="inspector-title">Westminster</h2>
+          </div>
+          <span class="rank-pill mono" id="insp-rank">#2 / 32</span>
+        </div>
+
+        <!-- Direct 32-Borough Jump Selector -->
+        <div class="inspector-picker">
+          <label for="insp-borough-select" class="picker-label">🧭 Jump to any of 32 London Boroughs</label>
+          <select id="insp-borough-select" class="glass-select compact-select"></select>
+        </div>
+
+        <div class="tag-row">
+          <span class="meta-tag mono" id="insp-dist">📌 2.4 km to Center</span>
+          <span class="meta-tag mono" id="insp-pop">👥 Pop 2025: --</span>
+        </div>
+
+        <div class="inspector-grid">
+          <div class="stat-tile">
+            <span class="stat-label">🏠 1-Bed Benchmark</span>
+            <span class="stat-val mono crimson-text" id="insp-1bed">£--</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">🛡️ 90% Conformal Band</span>
+            <span class="stat-val mono steel-text" id="insp-pi90">£-- – £--</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">🏘️ Train Inventory</span>
+            <span class="stat-val mono teal-text" id="insp-listings">--</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">🚨 MPS Crime (12m)</span>
+            <span class="stat-val mono ochre-text" id="insp-crime">--</span>
+          </div>
+        </div>
+
+        <div class="section-label-row" style="margin-top: 12px;">
+          <span class="section-label">📈 3-Tier Price Ladder (£ / Night)</span>
+        </div>
+        <div id="insp-tier-chart" class="tier-chart-box"></div>
+
+        <div class="tier-summary-row">
+          <div>
+            <span class="tier-lbl">🛏️ Private</span>
+            <strong class="mono steel-text" id="insp-priv">£--</strong>
+          </div>
+          <div>
+            <span class="tier-lbl">🏠 1-Bed Flat</span>
+            <strong class="mono crimson-text" id="insp-mid">£--</strong>
+          </div>
+          <div>
+            <span class="tier-lbl">💎 3-Bed Lux</span>
+            <strong class="mono teal-text" id="insp-lux">£--</strong>
+          </div>
+        </div>
+
+        <button id="btn-open-studio" class="cta-btn">
+          <span>🎯 Price a Property in <strong id="cta-borough-name">Westminster</strong></span>
+          <i data-lucide="arrow-right"></i>
+        </button>
+      </aside>
+
+      <!-- Bottom Floating Layer Switcher Dock (4 Distinct Colors) -->
+      <div class="map-dock glass-dock">
+        <span class="dock-label"><i data-lucide="layers"></i> Layer</span>
+        <button class="dock-btn active" data-layer="price">💷 1-Bed Price</button>
+        <button class="dock-btn" data-layer="luxury">💎 Luxury 3-Bed</button>
+        <button class="dock-btn" data-layer="crime">🚨 MPS Crime (12m)</button>
+        <button class="dock-btn" data-layer="listings">🏘️ Inventory</button>
+        <div class="dock-divider"></div>
+        <div class="dock-legend" id="map-dock-legend">
+          <span class="legend-dot low"></span><span>Low</span>
+          <span class="legend-dot mid"></span><span>Mid</span>
+          <span class="legend-dot high"></span><span>High</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 2: PRICE STUDIO (REAL-TIME FASTAPI PREDICTOR)
+         =================================================================== -->
+    <section id="tab-studio" class="tab-panel scroll-panel">
+      <div class="studio-layout">
+        <!-- Left Config Panel -->
+        <div class="glass-card spotlight studio-controls">
+          <div class="card-head">
+            <div>
+              <h2>🎛️ Property Blueprint</h2>
+              <p class="muted">Live inference via <code class="mono">POST /predict</code> · Auto ONS/MPS enrichment</p>
+            </div>
+            <span class="live-chip"><span class="pulse-dot sm"></span> Real-Time</span>
+          </div>
+
+          <div class="form-group">
+            <label for="inp-borough">📍 London Borough (32 Official)</label>
+            <select id="inp-borough" class="glass-select"></select>
+          </div>
+
+          <div class="form-group">
+            <label>🏠 Room Type</label>
+            <div class="segmented-grid" id="room-type-group">
+              <button type="button" class="seg-btn active" data-value="Entire home/apt">🏠 Entire Home</button>
+              <button type="button" class="seg-btn" data-value="Private room">🛏️ Private Room</button>
+              <button type="button" class="seg-btn" data-value="Shared room">🛋️ Shared Room</button>
+              <button type="button" class="seg-btn" data-value="Hotel room">🏨 Hotel Room</button>
+            </div>
+          </div>
+
+          <!-- Wide Property Type column so full names never clip -->
+          <div class="form-row-prop">
+            <div class="form-group">
+              <label for="inp-property-type">🏢 Property Type</label>
+              <select id="inp-property-type" class="glass-select"></select>
+            </div>
+            <div class="form-group">
+              <label for="inp-bathrooms">🛁 Bathrooms</label>
+              <select id="inp-bathrooms" class="glass-select">
+                <option value="1 shared bath">1 shared bath</option>
+                <option value="1 bath" selected>1 bath</option>
+                <option value="1.5 baths">1.5 baths</option>
+                <option value="2 baths">2 baths</option>
+                <option value="2.5 baths">2.5 baths</option>
+                <option value="3 baths">3 baths</option>
+                <option value="4 baths">4 baths</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="label-split">
+              <label for="inp-accommodates">👥 Guest Capacity</label>
+              <span class="mono crimson-text" id="val-accommodates">4 Guests</span>
+            </div>
+            <input type="range" id="inp-accommodates" min="1" max="16" value="4" class="crimson-slider" />
+          </div>
+
+          <div class="form-row-3">
+            <div class="form-group">
+              <label for="inp-bedrooms">🚪 Bedrooms</label>
+              <input type="number" id="inp-bedrooms" class="glass-input mono" min="0" max="15" value="2" />
+            </div>
+            <div class="form-group">
+              <label for="inp-beds">🛏️ Beds</label>
+              <input type="number" id="inp-beds" class="glass-input mono" min="0" max="20" value="2" />
+            </div>
+            <div class="form-group">
+              <label for="inp-min-nights">🌙 Min Nights</label>
+              <input type="number" id="inp-min-nights" class="glass-input mono" min="1" max="365" value="2" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="label-split">
+              <label>✨ Amenities &amp; Luxury Signals</label>
+              <span class="muted mono" id="amenities-count-lbl">5 selected</span>
+            </div>
+            <div class="amenity-chips" id="amenity-chips-container"></div>
+          </div>
+
+          <div class="preset-strip">
+            <span class="muted">⚡ Presets:</span>
+            <button type="button" class="preset-btn" data-preset="budget">🛏️ Croydon</button>
+            <button type="button" class="preset-btn" data-preset="mid">🏠 Hackney</button>
+            <button type="button" class="preset-btn" data-preset="luxury">💎 Westminster</button>
+          </div>
+        </div>
+
+        <!-- Right Results Dashboard -->
+        <div class="studio-results">
+          <!-- Model Safety Advisory Banner (Intentional Guardrail for Hotel room) -->
+          <div id="studio-caution-banner" class="caution-banner" style="display:none;">
+            <i data-lucide="shield-alert"></i>
+            <div>
+              <strong>⚠️ Model Advisory (High-Variance Segment):</strong>
+              <span id="studio-caution-text"></span>
+            </div>
+          </div>
+
+          <!-- Top Hero KPI Row -->
+          <div class="hero-kpi-grid">
+            <div class="glass-card spotlight hero-crimson-card">
+              <div class="kpi-top">
+                <span class="kpi-label">💷 Recommended Nightly Rate (Median)</span>
+                <span class="kpi-tag mono" id="studio-latency-badge">-- ms</span>
+              </div>
+              <div class="hero-price mono" id="out-median-gbp">£--</div>
+              <div class="kpi-foot">
+                <span>Optimal log-blend point estimate</span>
+                <span class="mono teal-text" id="out-monthly-est">~£-- / mo @ 70%</span>
+              </div>
+            </div>
+
+            <div class="glass-card spotlight">
+              <div class="kpi-top">
+                <span class="kpi-label">📈 Calibrated Mean (α = 1.0723)</span>
+                <i data-lucide="trending-up" class="icon-muted"></i>
+              </div>
+              <div class="sub-price mono" id="out-mean-gbp">£--</div>
+              <div class="kpi-foot">
+                <span>Jensen skewness correction</span>
+                <span class="mono ochre-text" id="out-jensen-diff">+£--</span>
+              </div>
+            </div>
+
+            <div class="glass-card spotlight">
+              <div class="kpi-top">
+                <span class="kpi-label">🛡️ 90% Conformal Band</span>
+                <i data-lucide="shield-check" class="icon-steel"></i>
+              </div>
+              <div class="sub-price mono steel-text" id="out-pi90-range">£-- – £--</div>
+              <div class="kpi-foot">
+                <span>80% Band: <strong class="mono" id="out-pi80-range">£-- – £--</strong></span>
+                <span class="mono steel-text">90.6% Test Cov</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Middle Row: Conformal Interval Visualizer + Concentric 3-Engine Ring -->
+          <div class="studio-charts-row">
+            <div class="glass-card spotlight">
+              <div class="card-head compact">
+                <div>
+                  <h3>🎯 Multiplicative Conformal Uncertainty</h3>
+                  <p class="muted">Scale-adaptive 80% &amp; 90% prediction bands with clear endpoint labels</p>
+                </div>
+                <span class="badge-steel mono">q80=0.413 · q90=0.557</span>
+              </div>
+              <div id="studio-conformal-chart" class="chart-md"></div>
+            </div>
+
+            <div class="glass-card spotlight">
+              <div class="card-head compact">
+                <div>
+                  <h3>⚙️ 3-Engine Consensus</h3>
+                  <p class="muted">Simplex weights &amp; cross-model spread</p>
+                </div>
+                <span class="mono muted" id="out-engine-std">Spread ±£--</span>
+              </div>
+              <div id="studio-engine-ring" class="chart-ring-box"></div>
+              <div id="engine-ring-legend" class="ring-legend"></div>
+            </div>
+          </div>
+
+          <!-- Bottom Row: Engine Breakdown Table + AI Insight Block -->
+          <div class="studio-bottom-row">
+            <div class="glass-card spotlight">
+              <div class="card-head compact">
+                <h3>📋 Ensemble Estimator Breakdown</h3>
+                <span class="delta-badge teal mono">✅ EXACT PARITY</span>
+              </div>
+              <table class="data-table compact-table">
+                <thead>
+                  <tr>
+                    <th>Estimator</th>
+                    <th>Role / Weight</th>
+                    <th class="num">Nightly Rate</th>
+                    <th class="num">vs. Median</th>
+                  </tr>
+                </thead>
+                <tbody id="studio-engine-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="glass-card spotlight insight-card">
+              <div class="card-head compact">
+                <div class="insight-title-row">
+                  <i data-lucide="lightbulb" class="icon-ochre"></i>
+                  <h3>💡 Pricing Intelligence Insight</h3>
+                </div>
+                <span class="meta-tag mono" id="insight-borough-tag">Camden</span>
+              </div>
+              <ul id="studio-insights-list" class="insight-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 3: WHAT-IF LAB (COUNTERFACTUAL REVENUE SIMULATOR)
+         =================================================================== -->
+    <section id="tab-whatif" class="tab-panel scroll-panel">
+      <div class="section-hero-bar">
+        <div>
+          <span class="live-chip"><span class="pulse-dot sm"></span> 🧪 End-to-End Pipeline Counterfactuals</span>
+          <h2>🚀 Host What-If Revenue Simulator</h2>
+          <p class="muted" id="whatif-active-desc">Simulating ceteris-paribus upgrades for your active Price Studio property via <code class="mono">POST /what-if</code></p>
+        </div>
+        <div class="whatif-actions">
+          <button id="btn-sync-whatif" class="ghost-btn">
+            <i data-lucide="refresh-cw"></i>
+            <span>🔄 Re-Run Simulation</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="kpi-4-grid">
+        <div class="glass-card spotlight">
+          <span class="kpi-label">💷 Current Baseline Rate</span>
+          <div class="sub-price mono" id="wf-base-price">£--</div>
+          <span class="muted">Active studio configuration</span>
+        </div>
+        <div class="glass-card spotlight">
+          <span class="kpi-label">🏆 Top Actionable Lever</span>
+          <div class="sub-price-sm teal-text" id="wf-top-lever">--</div>
+          <span class="muted">Highest % nightly lift</span>
+        </div>
+        <div class="glass-card spotlight">
+          <span class="kpi-label">📈 Max Nightly Uplift</span>
+          <div class="sub-price mono teal-text" id="wf-max-uplift">+£--</div>
+          <span class="muted mono" id="wf-max-pct">+--% per night</span>
+        </div>
+        <div class="glass-card spotlight">
+          <span class="kpi-label">💰 Est. Annual Gain (240n/yr)</span>
+          <div class="sub-price mono steel-text" id="wf-annual-gain">+£--</div>
+          <span class="muted">Aligned at 20 nights/mo (~66% occ.)</span>
+        </div>
+      </div>
+
+      <div class="whatif-grid">
+        <div class="glass-card spotlight">
+          <div class="card-head compact">
+            <div>
+              <h3>📊 Counterfactual Nightly Uplift (% &amp; £)</h3>
+              <p class="muted">All 115 Stage E engineered interactions recalculated end-to-end</p>
+            </div>
+          </div>
+          <div id="whatif-bar-chart" class="chart-lg"></div>
+        </div>
+
+        <div class="glass-card spotlight">
+          <div class="card-head compact">
+            <div>
+              <h3>📑 Before vs. After Revenue Ledger</h3>
+              <p class="muted">Monthly impact aligned at 20 booked nights/month (240 nights/year)</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table ledger-table">
+              <thead>
+                <tr>
+                  <th>Counterfactual Action</th>
+                  <th class="num">Current</th>
+                  <th class="num">Simulated</th>
+                  <th class="num">Nightly Lift</th>
+                  <th class="num">Monthly (+20n)</th>
+                </tr>
+              </thead>
+              <tbody id="whatif-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 4: ANALYTICS & FORENSICS (STATISTICAL SWORD)
+         =================================================================== -->
+    <section id="tab-analytics" class="tab-panel scroll-panel">
+      <div class="section-hero-bar">
+        <div>
+          <span class="live-chip"><span class="pulse-dot sm"></span> 🔬 Unsealed Holdout Audit (n = 11,757 Unseen Hosts)</span>
+          <h2>⚔️ Model Forensics, Explainability &amp; 32-Borough Audit</h2>
+          <p class="muted">Zero-leakage GroupKFold CV vs. one-time unsealed Test set · SHA-256 verified production release</p>
+        </div>
+      </div>
+
+      <!-- 4 Sparkline KPI Cards -->
+      <div class="kpi-4-grid">
+        <div class="glass-card spotlight spark-card">
+          <div class="kpi-top">
+            <span class="kpi-label">🎯 Sealed Test RMSE</span>
+            <span class="delta-badge teal mono">-38.3% vs Dummy</span>
+          </div>
+          <div class="sub-price mono crimson-text">£108.15</div>
+          <div class="muted mono">5-Fold CV: £116.62 (-£8.47)</div>
+          <div id="spark-rmse" class="spark-box"></div>
+        </div>
+
+        <div class="glass-card spotlight spark-card">
+          <div class="kpi-top">
+            <span class="kpi-label">📏 Sealed Test MAE / P50</span>
+            <span class="delta-badge teal mono">58.5% ≤ ±25%</span>
+          </div>
+          <div class="sub-price mono">£57.09 <span class="muted-sm">/ £30.40</span></div>
+          <div class="muted mono">RMSLE 0.3626 · R² 0.6059</div>
+          <div id="spark-mae" class="spark-box"></div>
+        </div>
+
+        <div class="glass-card spotlight spark-card">
+          <div class="kpi-top">
+            <span class="kpi-label">🛡️ Conformal Coverage</span>
+            <span class="badge-steel mono">DISTRIBUTION-FREE</span>
+          </div>
+          <div class="sub-price mono steel-text">81.0% <span class="muted-sm">/ 90.6%</span></div>
+          <div class="muted mono">Targets: 80% &amp; 90% (+1.0 / +0.6 pp)</div>
+          <div id="spark-cov" class="spark-box"></div>
+        </div>
+
+        <div class="glass-card spotlight spark-card">
+          <div class="kpi-top">
+            <span class="kpi-label">⚖️ 32-Borough Spatial Equity</span>
+            <span class="delta-badge teal mono">27 / 32 IN BAND</span>
+          </div>
+          <div class="sub-price mono teal-text">90.3% <span class="muted-sm">Med Cov</span></div>
+          <div class="muted mono">Med RMSLE 0.3538 · 3-Engine r=0.957</div>
+          <div id="spark-fair" class="spark-box"></div>
+        </div>
+      </div>
+
+      <!-- Dual Explainability & Conformal Charts -->
+      <div class="analytics-2col">
+        <div class="glass-card spotlight">
+          <div class="card-head compact">
+            <div>
+              <h3>🧠 7-Domain Global Permutation Importance</h3>
+              <p class="muted">Out-of-sample ΔRMSLE &amp; ΔRMSE (£) on 11,757 unseen-host listings</p>
+            </div>
+            <span class="meta-tag mono">115 Stage E Cols</span>
+          </div>
+          <div id="analytics-domain-chart" class="chart-lg"></div>
+        </div>
+
+        <div class="glass-card spotlight">
+          <div class="card-head compact">
+            <div>
+              <h3>🛡️ Sealed Test Conformal Coverage by Price Tier</h3>
+              <p class="muted">Multiplicative log-space intervals stay flat from Budget to Luxury</p>
+            </div>
+            <span class="badge-steel mono">±1% Precision</span>
+          </div>
+          <div id="analytics-conformal-chart" class="chart-lg"></div>
+        </div>
+      </div>
+
+      <!-- Top-10 Predictors Micro Grid (Domain Color-Synced) -->
+      <div class="glass-card spotlight" style="margin-bottom: 18px;">
+        <div class="card-head compact">
+          <div>
+            <h3>🔥 Top-10 Individual Predictors (Out-of-Sample Permutation ΔRMSLE)</h3>
+            <p class="muted">Color-synced to each feature's domain above · Engineered <code class="mono">entire_home_x_accommodates</code> ranks #1</p>
+          </div>
+          <span class="delta-badge teal mono">🤝 LGB–CAT Consensus r = 0.957</span>
+        </div>
+        <div id="top10-predictors-grid" class="predictors-grid"></div>
+      </div>
+
+      <!-- Table A: Sealed Test Model Leaderboard -->
+      <div class="glass-card spotlight" style="margin-bottom: 18px;">
+        <div class="card-head compact">
+          <div>
+            <h3>🏆 Sealed Holdout Model Leaderboard (5-Fold GroupKFold CV vs. Test)</h3>
+            <p class="muted">Frozen Phase 4 architectures evaluated once on strictly host-disjoint Test listings</p>
+          </div>
+          <span class="meta-tag mono">🔒 0 Host Overlap</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Model Architecture</th>
+                <th>Family</th>
+                <th class="num">5-Fold CV RMSE</th>
+                <th class="num">Sealed Test RMSE</th>
+                <th class="num">CV → Test Gap</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Table B: Searchable & Sortable 32-Borough Market & Crime Audit -->
+      <div class="glass-card spotlight">
+        <div class="card-head compact">
+          <div>
+            <h3>🗺️ Complete 32-Borough London Market, Crime &amp; Pricing Ledger</h3>
+            <p class="muted">Click any column header to sort · Click any row to jump directly to that borough on the Live Map</p>
+          </div>
+          <div class="search-box">
+            <i data-lucide="search"></i>
+            <input type="text" id="borough-search" placeholder="Filter 32 boroughs..." />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table sortable-table" id="borough-audit-table">
+            <thead>
+              <tr>
+                <th data-sort="price_rank">Rank ↕</th>
+                <th data-sort="borough">London Borough ↕</th>
+                <th class="num" data-sort="bench_private_gbp">Private Room ↕</th>
+                <th class="num" data-sort="bench_1bed_gbp">1-Bed Flat ↕</th>
+                <th class="num" data-sort="bench_luxury_gbp">3-Bed Luxury ↕</th>
+                <th class="num" data-sort="n_train_listings">Inventory ↕</th>
+                <th class="num" data-sort="crime_metric">MPS Crime (12m) ↕</th>
+                <th class="num" data-sort="pop_metric">Pop 2025 ↕</th>
+                <th class="num" data-sort="dist_center_km">Center Dist ↕</th>
+              </tr>
+            </thead>
+            <tbody id="borough-audit-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TAB 5: INTERACTIVE FIELD MANUAL (GUIDE WITH TWO-TONE SHIELDS BUTTONS)
+         =================================================================== -->
+    <section id="tab-guide" class="tab-panel scroll-panel">
+      <div class="section-hero-bar">
+        <div>
+          <span class="live-chip"><span class="pulse-dot sm"></span> 📘 Platform Field Manual &amp; Architecture Guide</span>
+          <h2>🧭 How to Navigate London RentPulse ML</h2>
+          <p class="muted">Quick-start navigation for every module, statistical definitions, and production safety boundaries</p>
+        </div>
+      </div>
+
+      <!-- 4 Interactive Module Jump Cards with Two-Tone Shields.io Buttons -->
+      <div class="guide-4-grid">
+        <div class="glass-card spotlight guide-module-card">
+          <div class="guide-icon crimson-bg"><i data-lucide="radar"></i></div>
+          <h3>🗺️ 1. Live Map</h3>
+          <p>Explore all <strong>32 official London boroughs</strong> interactively. Switch bottom dock layers between <em>1-Bed Price</em>, <em>Luxury 3-Bed</em>, <em>MPS Crime (12m)</em>, and <em>Inventory</em>. Use the <strong>Borough Inspector dropdown</strong> on the right to jump straight to any borough's full stats.</p>
+          <button type="button" class="shield-btn shield-crimson" data-jump="map">
+            <span class="shield-left"><i data-lucide="radar"></i> Live Map</span>
+            <span class="shield-right">Open →</span>
+          </button>
+        </div>
+
+        <div class="glass-card spotlight guide-module-card">
+          <div class="guide-icon steel-bg"><i data-lucide="sliders-horizontal"></i></div>
+          <h3>🎛️ 2. Price Studio</h3>
+          <p>Configure any property (borough, room type, capacity, bathrooms, amenities) to trigger real-time <strong>FastAPI inference</strong> (<code class="mono">POST /predict</code>). ONS population and MPS crime metrics are auto-enriched behind the scenes.</p>
+          <button type="button" class="shield-btn shield-steel" data-jump="studio">
+            <span class="shield-left"><i data-lucide="sliders-horizontal"></i> Price Studio</span>
+            <span class="shield-right">Open →</span>
+          </button>
+        </div>
+
+        <div class="glass-card spotlight guide-module-card">
+          <div class="guide-icon teal-bg"><i data-lucide="sparkles"></i></div>
+          <h3>🚀 3. What-If Lab</h3>
+          <p>Test actionable revenue upgrades for your active Price Studio listing—such as adding Air Conditioning, a Luxury Amenity Bundle, or expanding capacity—with aligned nightly, monthly (+20n), and annual (+240n) ROI estimates.</p>
+          <button type="button" class="shield-btn shield-teal" data-jump="whatif">
+            <span class="shield-left"><i data-lucide="sparkles"></i> What-If Lab</span>
+            <span class="shield-right">Open →</span>
+          </button>
+        </div>
+
+        <div class="glass-card spotlight guide-module-card">
+          <div class="guide-icon ochre-bg"><i data-lucide="bar-chart-3"></i></div>
+          <h3>⚔️ 4. Analytics</h3>
+          <p>Inspect the complete scientific proof behind the engine: 5-Fold GroupKFold CV vs. Sealed Test leaderboard, 7-domain permutation importance, conformal calibration by price tier, and a sortable 32-borough audit ledger.</p>
+          <button type="button" class="shield-btn shield-ochre" data-jump="analytics">
+            <span class="shield-left"><i data-lucide="bar-chart-3"></i> Analytics</span>
+            <span class="shield-right">Open →</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Workflows + Statistical Glossary -->
+      <div class="analytics-2col" style="margin-top: 18px;">
+        <div class="glass-card spotlight">
+          <div class="card-head compact">
+            <div>
+              <h3>⚡ Quick-Start Workflows</h3>
+              <p class="muted">Three common tasks you can complete in under 15 seconds</p>
+            </div>
+          </div>
+          <ol class="guide-steps">
+            <li>
+              <strong>📍 Inspect any of the 32 London Boroughs:</strong>
+              Open <em>Live Map</em> → pick any borough from the <strong>Jump to Borough</strong> dropdown in the top-right inspector (or click on the map) → inspect Private, 1-Bed, and 3-Bed Luxury prices, 90% conformal band, inventory, and 12-month MPS crime volume.
+            </li>
+            <li>
+              <strong>💷 Price a Custom Property &amp; Verify Consensus:</strong>
+              Click <em>Price a Property</em> (or open <em>Price Studio</em>) → dial in guests, bedrooms, and green amenity chips → examine the <strong>Recommended Nightly Rate</strong>, the <strong>80% / 90% Conformal Bands</strong>, and how tightly XGBoost, CatBoost, and LightGBM agree.
+            </li>
+            <li>
+              <strong>🚀 Simulate Upgrades &amp; Test Live API:</strong>
+              Switch to <em>What-If Lab</em> to see which upgrade delivers the strongest £/night lift, or click <strong>⚡ API Docs</strong> in the top-right corner to run live JSON requests in FastAPI Swagger UI.
+            </li>
+          </ol>
+        </div>
+
+        <div class="glass-card spotlight">
+          <div class="card-head compact">
+            <div>
+              <h3>🔬 Statistical Glossary &amp; Safety Boundaries</h3>
+              <p class="muted">Exact engineering meaning of every metric displayed</p>
+            </div>
+          </div>
+          <div class="glossary-list">
+            <div class="glossary-item">
+              <strong class="crimson-text">💷 Recommended Median vs. Calibrated Mean (α = 1.0723)</strong>
+              <p>Because nightly prices are right-skewed and trained in log-space, the <em>Median</em> reflects the typical market rate for fast bookings, while the <em>Calibrated Mean</em> applies a post-expm1 Jensen correction for expected revenue forecasting.</p>
+            </div>
+            <div class="glossary-item">
+              <strong class="steel-text">🛡️ 80% &amp; 90% Multiplicative Conformal Intervals</strong>
+              <p>Distribution-free uncertainty bands calibrated on unseen-host out-of-fold residuals. Width scales proportionally with property price, achieving <strong>80.96%</strong> and <strong>90.58%</strong> verified coverage on the sealed Test set.</p>
+            </div>
+            <div class="glossary-item">
+              <strong class="teal-text">⚙️ 3-Engine Simplex Ensemble &amp; Zero-Leakage Audit</strong>
+              <p>Blends <strong>44% XGBoost + 36% CatBoost + 20% LightGBM</strong> across 115 Stage E features. Trained with strict host-grouped CV and verified bit-for-bit (<code class="mono">£0.000000</code> max drift) across 25 golden Test vectors with SHA-256 artifact locks.</p>
+            </div>
+            <div class="glossary-item">
+              <strong class="ochre-text">⚠️ Operational Guardrail (Hotel Room Segment)</strong>
+              <p>Entire homes and Private rooms (&gt;99% of London inventory) are tightly calibrated. <strong>Hotel room</strong> listings (<code class="mono">n = 15</code> in sealed Test) exhibit high boutique-hotel variance and trigger an automatic advisory banner in Price Studio.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <!-- Anti-Cache Version Lock v3.0 -->
+  <script src="/static/app.js?v=3.0"></script>
+</body>
+</html>

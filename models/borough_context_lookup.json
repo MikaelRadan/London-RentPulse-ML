@@ -1,0 +1,561 @@
+{
+  "schema_version": "1.0.0",
+  "n_boroughs": 32,
+  "context_columns": [
+    "population_2025",
+    "density_per_sq_km",
+    "crime_total_12m",
+    "crime_rate_per_1k",
+    "violent_crime_rate_per_1k",
+    "property_crime_rate_per_1k",
+    "crime_per_sq_km",
+    "violent_crime_share",
+    "crime_yoy_6m_pct"
+  ],
+  "boroughs": {
+    "Barking and Dagenham": {
+      "borough": "Barking and Dagenham",
+      "n_train_listings": 407,
+      "median_latitude": 51.54146,
+      "median_longitude": 0.12701,
+      "context_features": {
+        "population_2025": 238295.0,
+        "density_per_sq_km": 6601.0,
+        "crime_total_12m": 20441.0,
+        "crime_rate_per_1k": 85.78023038670555,
+        "violent_crime_rate_per_1k": 40.0008392958308,
+        "property_crime_rate_per_1k": 33.743888877232,
+        "crime_per_sq_km": 566.213865467076,
+        "violent_crime_share": 0.4663176948290201,
+        "crime_yoy_6m_pct": 1.1583744777819978
+      }
+    },
+    "Barnet": {
+      "borough": "Barnet",
+      "n_train_listings": 1426,
+      "median_latitude": 51.593961,
+      "median_longitude": -0.202155,
+      "context_features": {
+        "population_2025": 408087.0,
+        "density_per_sq_km": 4703.0,
+        "crime_total_12m": 29662.0,
+        "crime_rate_per_1k": 72.68548128217756,
+        "violent_crime_rate_per_1k": 25.64649204703899,
+        "property_crime_rate_per_1k": 37.22980638932385,
+        "crime_per_sq_km": 341.8596556739575,
+        "violent_crime_share": 0.3528420200930483,
+        "crime_yoy_6m_pct": 3.839779005524862
+      }
+    },
+    "Bexley": {
+      "borough": "Bexley",
+      "n_train_listings": 398,
+      "median_latitude": 51.471035,
+      "median_longitude": 0.137033,
+      "context_features": {
+        "population_2025": 257103.0,
+        "density_per_sq_km": 4245.0,
+        "crime_total_12m": 16297.0,
+        "crime_rate_per_1k": 63.38704721454047,
+        "violent_crime_rate_per_1k": 26.23851141371357,
+        "property_crime_rate_per_1k": 27.774860658957692,
+        "crime_per_sq_km": 269.05037451112145,
+        "violent_crime_share": 0.4139412161747561,
+        "crime_yoy_6m_pct": 3.567080594107621
+      }
+    },
+    "Brent": {
+      "borough": "Brent",
+      "n_train_listings": 1622,
+      "median_latitude": 51.549699,
+      "median_longitude": -0.242364,
+      "context_features": {
+        "population_2025": 352201.0,
+        "density_per_sq_km": 8146.0,
+        "crime_total_12m": 33010.0,
+        "crime_rate_per_1k": 93.72489004858022,
+        "violent_crime_rate_per_1k": 36.61261609137964,
+        "property_crime_rate_per_1k": 42.32526313099622,
+        "crime_per_sq_km": 763.4823677436217,
+        "violent_crime_share": 0.3906392002423508,
+        "crime_yoy_6m_pct": -0.41327124563445866
+      }
+    },
+    "Bromley": {
+      "borough": "Bromley",
+      "n_train_listings": 515,
+      "median_latitude": 51.406216,
+      "median_longitude": 0.01652,
+      "context_features": {
+        "population_2025": 336048.0,
+        "density_per_sq_km": 2238.0,
+        "crime_total_12m": 24138.0,
+        "crime_rate_per_1k": 71.82902442508212,
+        "violent_crime_rate_per_1k": 25.561824501261725,
+        "property_crime_rate_per_1k": 36.25077369899538,
+        "crime_per_sq_km": 160.78194190588346,
+        "violent_crime_share": 0.35587041179882345,
+        "crime_yoy_6m_pct": 1.5238248810771589
+      }
+    },
+    "Camden": {
+      "borough": "Camden",
+      "n_train_listings": 3482,
+      "median_latitude": 51.532493,
+      "median_longitude": -0.13704,
+      "context_features": {
+        "population_2025": 216658.0,
+        "density_per_sq_km": 9948.0,
+        "crime_total_12m": 39560.0,
+        "crime_rate_per_1k": 182.59191906137784,
+        "violent_crime_rate_per_1k": 49.29889503272439,
+        "property_crime_rate_per_1k": 112.7168163649623,
+        "crime_per_sq_km": 1816.4703721560254,
+        "violent_crime_share": 0.269994944388271,
+        "crime_yoy_6m_pct": -4.431562305370575
+      }
+    },
+    "Croydon": {
+      "borough": "Croydon",
+      "n_train_listings": 960,
+      "median_latitude": 51.381875,
+      "median_longitude": -0.095865,
+      "context_features": {
+        "population_2025": 410085.0,
+        "density_per_sq_km": 4743.0,
+        "crime_total_12m": 34609.0,
+        "crime_rate_per_1k": 84.3946986600339,
+        "violent_crime_rate_per_1k": 34.773278710511235,
+        "property_crime_rate_per_1k": 37.60439908799395,
+        "crime_per_sq_km": 400.2613744130641,
+        "violent_crime_share": 0.4120315524863475,
+        "crime_yoy_6m_pct": 2.9050529975884696
+      }
+    },
+    "Ealing": {
+      "borough": "Ealing",
+      "n_train_listings": 1248,
+      "median_latitude": 51.512961,
+      "median_longitude": -0.296948,
+      "context_features": {
+        "population_2025": 387072.0,
+        "density_per_sq_km": 6969.0,
+        "crime_total_12m": 33011.0,
+        "crime_rate_per_1k": 85.28387483465609,
+        "violent_crime_rate_per_1k": 33.365885416666664,
+        "property_crime_rate_per_1k": 40.26899388227513,
+        "crime_per_sq_km": 594.3408795474431,
+        "violent_crime_share": 0.3912332252885402,
+        "crime_yoy_6m_pct": 3.791866028708134
+      }
+    },
+    "Enfield": {
+      "borough": "Enfield",
+      "n_train_listings": 582,
+      "median_latitude": 51.640383,
+      "median_longitude": -0.081168,
+      "context_features": {
+        "population_2025": 329400.0,
+        "density_per_sq_km": 4077.0,
+        "crime_total_12m": 29619.0,
+        "crime_rate_per_1k": 89.91803278688525,
+        "violent_crime_rate_per_1k": 34.656952034001215,
+        "property_crime_rate_per_1k": 43.33636915604129,
+        "crime_per_sq_km": 366.57042114942647,
+        "violent_crime_share": 0.38542827239272087,
+        "crime_yoy_6m_pct": 4.621300556204079
+      }
+    },
+    "Greenwich": {
+      "borough": "Greenwich",
+      "n_train_listings": 1012,
+      "median_latitude": 51.48468,
+      "median_longitude": 0.04834,
+      "context_features": {
+        "population_2025": 301225.0,
+        "density_per_sq_km": 6367.0,
+        "crime_total_12m": 28232.0,
+        "crime_rate_per_1k": 93.72396049464686,
+        "violent_crime_rate_per_1k": 38.61897252884057,
+        "property_crime_rate_per_1k": 41.663208565026146,
+        "crime_per_sq_km": 596.7272158507252,
+        "violent_crime_share": 0.412050155851516,
+        "crime_yoy_6m_pct": 0.12891844212240466
+      }
+    },
+    "Hackney": {
+      "borough": "Hackney",
+      "n_train_listings": 2234,
+      "median_latitude": 51.54534,
+      "median_longitude": -0.072065,
+      "context_features": {
+        "population_2025": 266241.0,
+        "density_per_sq_km": 13980.0,
+        "crime_total_12m": 32683.0,
+        "crime_rate_per_1k": 122.75720118238738,
+        "violent_crime_rate_per_1k": 41.08683486014551,
+        "property_crime_rate_per_1k": 64.69702262236095,
+        "crime_per_sq_km": 1716.183574879227,
+        "violent_crime_share": 0.33469999694030533,
+        "crime_yoy_6m_pct": -1.7496089450205667
+      }
+    },
+    "Hammersmith and Fulham": {
+      "borough": "Hammersmith and Fulham",
+      "n_train_listings": 2202,
+      "median_latitude": 51.489866,
+      "median_longitude": -0.212641,
+      "context_features": {
+        "population_2025": 190216.0,
+        "density_per_sq_km": 11598.0,
+        "crime_total_12m": 21031.0,
+        "crime_rate_per_1k": 110.56378012364891,
+        "violent_crime_rate_per_1k": 38.06199268200361,
+        "property_crime_rate_per_1k": 56.28864028262607,
+        "crime_per_sq_km": 1282.2764049191223,
+        "violent_crime_share": 0.34425372069801724,
+        "crime_yoy_6m_pct": -1.1888556130320356
+      }
+    },
+    "Haringey": {
+      "borough": "Haringey",
+      "n_train_listings": 1160,
+      "median_latitude": 51.5876,
+      "median_longitude": -0.099102,
+      "context_features": {
+        "population_2025": 266218.0,
+        "density_per_sq_km": 8992.0,
+        "crime_total_12m": 27818.0,
+        "crime_rate_per_1k": 104.49330999406502,
+        "violent_crime_rate_per_1k": 40.053640249720154,
+        "property_crime_rate_per_1k": 50.77793387374257,
+        "crime_per_sq_km": 939.5973154362416,
+        "violent_crime_share": 0.3833129628298224,
+        "crime_yoy_6m_pct": -7.496145940390544
+      }
+    },
+    "Harrow": {
+      "borough": "Harrow",
+      "n_train_listings": 399,
+      "median_latitude": 51.587254,
+      "median_longitude": -0.33964,
+      "context_features": {
+        "population_2025": 272612.0,
+        "density_per_sq_km": 5402.0,
+        "crime_total_12m": 17275.0,
+        "crime_rate_per_1k": 63.368450398368374,
+        "violent_crime_rate_per_1k": 24.188223555822926,
+        "property_crime_rate_per_1k": 30.600267046204863,
+        "crime_per_sq_km": 342.32120528769843,
+        "violent_crime_share": 0.3817076700434153,
+        "crime_yoy_6m_pct": 5.450208706022659
+      }
+    },
+    "Havering": {
+      "borough": "Havering",
+      "n_train_listings": 333,
+      "median_latitude": 51.57223,
+      "median_longitude": 0.19212,
+      "context_features": {
+        "population_2025": 280787.0,
+        "density_per_sq_km": 2500.0,
+        "crime_total_12m": 19739.0,
+        "crime_rate_per_1k": 70.29883862144615,
+        "violent_crime_rate_per_1k": 28.106714342188205,
+        "property_crime_rate_per_1k": 32.006467535890195,
+        "crime_per_sq_km": 175.71392963965246,
+        "violent_crime_share": 0.39981761994021986,
+        "crime_yoy_6m_pct": 1.2297481944173336
+      }
+    },
+    "Hillingdon": {
+      "borough": "Hillingdon",
+      "n_train_listings": 605,
+      "median_latitude": 51.52303,
+      "median_longitude": -0.4474,
+      "context_features": {
+        "population_2025": 326671.0,
+        "density_per_sq_km": 2823.0,
+        "crime_total_12m": 31482.0,
+        "crime_rate_per_1k": 96.37219098114004,
+        "violent_crime_rate_per_1k": 33.4740457524543,
+        "property_crime_rate_per_1k": 45.59633392618261,
+        "crime_per_sq_km": 272.0828572761984,
+        "violent_crime_share": 0.34734133790737565,
+        "crime_yoy_6m_pct": 0.854052002277472
+      }
+    },
+    "Hounslow": {
+      "borough": "Hounslow",
+      "n_train_listings": 751,
+      "median_latitude": 51.48092,
+      "median_longitude": -0.326293,
+      "context_features": {
+        "population_2025": 299486.0,
+        "density_per_sq_km": 5352.0,
+        "crime_total_12m": 26940.0,
+        "crime_rate_per_1k": 89.95412139465618,
+        "violent_crime_rate_per_1k": 36.492523857542594,
+        "property_crime_rate_per_1k": 41.02028141549187,
+        "crime_per_sq_km": 481.39551090644954,
+        "violent_crime_share": 0.4056792873051225,
+        "crime_yoy_6m_pct": -1.3464415473391749
+      }
+    },
+    "Islington": {
+      "borough": "Islington",
+      "n_train_listings": 2036,
+      "median_latitude": 51.54051,
+      "median_longitude": -0.109132,
+      "context_features": {
+        "population_2025": 224551.0,
+        "density_per_sq_km": 15113.0,
+        "crime_total_12m": 32153.0,
+        "crime_rate_per_1k": 143.18796175479068,
+        "violent_crime_rate_per_1k": 45.56203267854519,
+        "property_crime_rate_per_1k": 78.44988443605239,
+        "crime_per_sq_km": 2164.0339482699437,
+        "violent_crime_share": 0.3181973688302802,
+        "crime_yoy_6m_pct": 6.299551349025874
+      }
+    },
+    "Kensington and Chelsea": {
+      "borough": "Kensington and Chelsea",
+      "n_train_listings": 3785,
+      "median_latitude": 51.495396,
+      "median_longitude": -0.189927,
+      "context_features": {
+        "population_2025": 145734.0,
+        "density_per_sq_km": 12019.0,
+        "crime_total_12m": 20987.0,
+        "crime_rate_per_1k": 144.0089478090219,
+        "violent_crime_rate_per_1k": 39.27703898884269,
+        "property_crime_rate_per_1k": 88.21551594000029,
+        "crime_per_sq_km": 1730.8009500560797,
+        "violent_crime_share": 0.2727402677848192,
+        "crime_yoy_6m_pct": -12.594169669177857
+      }
+    },
+    "Kingston upon Thames": {
+      "borough": "Kingston upon Thames",
+      "n_train_listings": 376,
+      "median_latitude": 51.405081,
+      "median_longitude": -0.2938,
+      "context_features": {
+        "population_2025": 172761.0,
+        "density_per_sq_km": 4637.0,
+        "crime_total_12m": 12072.0,
+        "crime_rate_per_1k": 69.87688193515898,
+        "violent_crime_rate_per_1k": 27.014198806443584,
+        "property_crime_rate_per_1k": 32.51312506873658,
+        "crime_per_sq_km": 324.0318234037299,
+        "violent_crime_share": 0.38659708416169647,
+        "crime_yoy_6m_pct": 1.771523178807947
+      }
+    },
+    "Lambeth": {
+      "borough": "Lambeth",
+      "n_train_listings": 2286,
+      "median_latitude": 51.46852,
+      "median_longitude": -0.118365,
+      "context_features": {
+        "population_2025": 314298.0,
+        "density_per_sq_km": 11724.0,
+        "crime_total_12m": 39437.0,
+        "crime_rate_per_1k": 125.4764586475256,
+        "violent_crime_rate_per_1k": 43.56056990499462,
+        "property_crime_rate_per_1k": 67.02238003423503,
+        "crime_per_sq_km": 1471.140108404117,
+        "violent_crime_share": 0.34716129523036743,
+        "crime_yoy_6m_pct": 6.6889124829364475
+      }
+    },
+    "Lewisham": {
+      "borough": "Lewisham",
+      "n_train_listings": 1186,
+      "median_latitude": 51.456165,
+      "median_longitude": -0.03173,
+      "context_features": {
+        "population_2025": 301037.0,
+        "density_per_sq_km": 8565.0,
+        "crime_total_12m": 31011.0,
+        "crime_rate_per_1k": 103.01391523301122,
+        "violent_crime_rate_per_1k": 43.06115195142125,
+        "property_crime_rate_per_1k": 45.32665419865332,
+        "crime_per_sq_km": 882.3479201047061,
+        "violent_crime_share": 0.41801296314211084,
+        "crime_yoy_6m_pct": 10.169943352215927
+      }
+    },
+    "Merton": {
+      "borough": "Merton",
+      "n_train_listings": 834,
+      "median_latitude": 51.415245,
+      "median_longitude": -0.198645,
+      "context_features": {
+        "population_2025": 218891.0,
+        "density_per_sq_km": 5818.0,
+        "crime_total_12m": 13247.0,
+        "crime_rate_per_1k": 60.51870565715356,
+        "violent_crime_rate_per_1k": 24.706360700074466,
+        "property_crime_rate_per_1k": 27.767244884440203,
+        "crime_per_sq_km": 352.08909206889217,
+        "violent_crime_share": 0.408243375858685,
+        "crime_yoy_6m_pct": -5.316773653363104
+      }
+    },
+    "Newham": {
+      "borough": "Newham",
+      "n_train_listings": 1242,
+      "median_latitude": 51.525194,
+      "median_longitude": 0.020296,
+      "context_features": {
+        "population_2025": 376542.0,
+        "density_per_sq_km": 10403.0,
+        "crime_total_12m": 42087.0,
+        "crime_rate_per_1k": 111.77239192440685,
+        "violent_crime_rate_per_1k": 39.01025649197168,
+        "property_crime_rate_per_1k": 58.98146820275029,
+        "crime_per_sq_km": 1162.7592151575598,
+        "violent_crime_share": 0.3490151353149429,
+        "crime_yoy_6m_pct": 4.750073078047355
+      }
+    },
+    "Redbridge": {
+      "borough": "Redbridge",
+      "n_train_listings": 590,
+      "median_latitude": 51.572525,
+      "median_longitude": 0.069685,
+      "context_features": {
+        "population_2025": 321829.0,
+        "density_per_sq_km": 5707.0,
+        "crime_total_12m": 25093.0,
+        "crime_rate_per_1k": 77.96997784537751,
+        "violent_crime_rate_per_1k": 33.12939480283007,
+        "property_crime_rate_per_1k": 35.19881676293932,
+        "crime_per_sq_km": 444.9571055179434,
+        "violent_crime_share": 0.4248993743275017,
+        "crime_yoy_6m_pct": 2.913404890646437
+      }
+    },
+    "Richmond upon Thames": {
+      "borough": "Richmond upon Thames",
+      "n_train_listings": 616,
+      "median_latitude": 51.456865,
+      "median_longitude": -0.302684,
+      "context_features": {
+        "population_2025": 196713.0,
+        "density_per_sq_km": 3428.0,
+        "crime_total_12m": 11456.0,
+        "crime_rate_per_1k": 58.23712718529025,
+        "violent_crime_rate_per_1k": 19.642829909563677,
+        "property_crime_rate_per_1k": 31.787426352096706,
+        "crime_per_sq_km": 199.62500609887852,
+        "violent_crime_share": 0.3372905027932961,
+        "crime_yoy_6m_pct": -5.866454689984102
+      }
+    },
+    "Southwark": {
+      "borough": "Southwark",
+      "n_train_listings": 2372,
+      "median_latitude": 51.492713,
+      "median_longitude": -0.082344,
+      "context_features": {
+        "population_2025": 312366.0,
+        "density_per_sq_km": 10817.0,
+        "crime_total_12m": 41558.0,
+        "crime_rate_per_1k": 133.04264868775732,
+        "violent_crime_rate_per_1k": 41.582630632015004,
+        "property_crime_rate_per_1k": 77.08265304162424,
+        "crime_per_sq_km": 1439.1085131728398,
+        "violent_crime_share": 0.31255113335579193,
+        "crime_yoy_6m_pct": 6.467158209242927
+      }
+    },
+    "Sutton": {
+      "borough": "Sutton",
+      "n_train_listings": 270,
+      "median_latitude": 51.36739,
+      "median_longitude": -0.185378,
+      "context_features": {
+        "population_2025": 213972.0,
+        "density_per_sq_km": 4880.0,
+        "crime_total_12m": 13676.0,
+        "crime_rate_per_1k": 63.914904753893026,
+        "violent_crime_rate_per_1k": 27.47088404090255,
+        "property_crime_rate_per_1k": 27.1904735198998,
+        "crime_per_sq_km": 311.90702087286525,
+        "violent_crime_share": 0.4298040362679146,
+        "crime_yoy_6m_pct": 5.708400765043402
+      }
+    },
+    "Tower Hamlets": {
+      "borough": "Tower Hamlets",
+      "n_train_listings": 2978,
+      "median_latitude": 51.516495,
+      "median_longitude": -0.048525,
+      "context_features": {
+        "population_2025": 334240.0,
+        "density_per_sq_km": 16906.0,
+        "crime_total_12m": 38476.0,
+        "crime_rate_per_1k": 115.11488750598373,
+        "violent_crime_rate_per_1k": 41.150071804691244,
+        "property_crime_rate_per_1k": 57.60830540928674,
+        "crime_per_sq_km": 1946.0826463001365,
+        "violent_crime_share": 0.35746959143362095,
+        "crime_yoy_6m_pct": 5.64516129032258
+      }
+    },
+    "Waltham Forest": {
+      "borough": "Waltham Forest",
+      "n_train_listings": 941,
+      "median_latitude": 51.57622,
+      "median_longitude": -0.010623,
+      "context_features": {
+        "population_2025": 283713.0,
+        "density_per_sq_km": 7310.0,
+        "crime_total_12m": 23374.0,
+        "crime_rate_per_1k": 82.38607325008019,
+        "violent_crime_rate_per_1k": 29.765995918410507,
+        "property_crime_rate_per_1k": 40.84409244553475,
+        "crime_per_sq_km": 602.2643531855027,
+        "violent_crime_share": 0.36129887909643194,
+        "crime_yoy_6m_pct": -3.232899022801303
+      }
+    },
+    "Wandsworth": {
+      "borough": "Wandsworth",
+      "n_train_listings": 2138,
+      "median_latitude": 51.46086,
+      "median_longitude": -0.170365,
+      "context_features": {
+        "population_2025": 339859.0,
+        "density_per_sq_km": 9919.0,
+        "crime_total_12m": 26924.0,
+        "crime_rate_per_1k": 79.22108874562686,
+        "violent_crime_rate_per_1k": 28.338222615849514,
+        "property_crime_rate_per_1k": 40.44618503555886,
+        "crime_per_sq_km": 785.8291571687502,
+        "violent_crime_share": 0.35771059277967615,
+        "crime_yoy_6m_pct": -2.20112517580872
+      }
+    },
+    "Westminster": {
+      "borough": "Westminster",
+      "n_train_listings": 6228,
+      "median_latitude": 51.514843,
+      "median_longitude": -0.16119,
+      "context_features": {
+        "population_2025": 212367.0,
+        "density_per_sq_km": 9886.0,
+        "crime_total_12m": 74446.0,
+        "crime_rate_per_1k": 350.55352291081005,
+        "violent_crime_rate_per_1k": 76.21711471179609,
+        "property_crime_rate_per_1k": 240.14088817942525,
+        "crime_per_sq_km": 3465.4092148994996,
+        "violent_crime_share": 0.21741933750638046,
+        "crime_yoy_6m_pct": -18.07065540620911
+      }
+    }
+  }
+}
