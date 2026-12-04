@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import site
 import sys
 from pathlib import Path
 from typing import Literal
@@ -14,8 +15,29 @@ _ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(_ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(_ROOT_DIR))
 
-from src.inference import ROOT_DIR, RentPulseEngine
 
+def _ensure_libgomp() -> None:
+    if sys.platform != "linux":
+        return
+    target = Path("/tmp/libgomp.so.1")
+    if target.exists() or target.is_symlink():
+        return
+    for sp in site.getsitepackages():
+        sp_path = Path(sp)
+        matches = sorted(sp_path.glob("*.libs/libgomp*.so*")) or sorted(
+            sp_path.rglob("libgomp*.so*")
+        )
+        if matches:
+            try:
+                target.symlink_to(matches[0])
+            except FileExistsError:
+                pass
+            return
+
+
+_ensure_libgomp()
+
+from src.inference import ROOT_DIR, RentPulseEngine
 STATIC_DIR = ROOT_DIR / "app" / "static"
 ASSETS_DIR = ROOT_DIR / "assets"
 ANALYTICS_PATH = ROOT_DIR / "models" / "dashboard_analytics.json"
