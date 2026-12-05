@@ -4,16 +4,19 @@
 
 # 📄 Technical Report — London RentPulse ML
 
-**Deep-dive engineering documentation covering the zero-leakage host-grouped ML pipeline, 3-engine GBDT simplex ensemble, distribution-free multiplicative conformal uncertainty, end-to-end counterfactual revenue simulation, and bit-for-bit verified FastAPI production architecture.**
+**Deep-dive engineering documentation covering the zero-leakage host-grouped ML pipeline, 3-engine GBDT simplex ensemble, distribution-free multiplicative conformal uncertainty, end-to-end counterfactual revenue simulation, Linux cloud runtime hardening, and bit-for-bit verified FastAPI production architecture.**
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-FastAPI%20Cloud-10B981?style=flat&logo=fastapi&logoColor=white)](https://london-rentpulse-ml.fastapicloud.dev)
 [![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-REST%20%2B%20SPA-009688?style=flat&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-REST%20%2B%20SPA-009688?style=flat&logo=fastapi&logoColor=white)](https://london-rentpulse-ml.fastapicloud.dev/docs)
 [![GBDT](https://img.shields.io/badge/Ensemble-XGB%20%2B%20CAT%20%2B%20LGB-9B0E27?style=flat)](#4-modeling-methodology-log-space-calibration--3-engine-simplex-ensemble)
 [![Conformal](https://img.shields.io/badge/Conformal%20PI-90.6%25%20Verified-2E739B?style=flat)](#5-distribution-free-multiplicative-conformal-uncertainty)
 [![Tests](https://img.shields.io/badge/Pytest-3%2F3%20Exact%20Parity-10B981?style=flat&logo=pytest&logoColor=white)](tests/test_api.py)
 [![Docker](https://img.shields.io/badge/Docker-Port%207860-2496ED?style=flat&logo=docker&logoColor=white)](Dockerfile)
 
 🏠 **Project Overview:** [Back to `README.md`](README.md)  
+🌐 **Live Production App:** [https://london-rentpulse-ml.fastapicloud.dev](https://london-rentpulse-ml.fastapicloud.dev)  
+📘 **Live OpenAPI / Swagger UI:** [https://london-rentpulse-ml.fastapicloud.dev/docs](https://london-rentpulse-ml.fastapicloud.dev/docs)  
 🧪 **Automated Verification:** [End-to-End Parity Test Suite (`tests/test_api.py`)](tests/test_api.py)  
 🚀 **Application Entry Point:** [FastAPI Production Core (`app/api.py`)](app/api.py)
 
@@ -29,7 +32,7 @@ Short-term rental pricing across Greater London combines three hard machine lear
 2. **Multi-Source Geospatial & Socioeconomic Fusion:** Deterministically enrich Inside Airbnb listings with official **Metropolitan Police Service (MPS)** 12-month crime records and **Office for National Statistics (ONS)** 2025 borough demographics across all **32 official London boroughs**.
 3. **Orthogonal 3-Engine GBDT Ensemble & Dual Estimators:** Blend tuned **XGBoost (`44%`)**, **CatBoost (`36%`)**, and **LightGBM (`20%`)** in log-space (`£108.15` Sealed Test RMSE, `-38.3%` vs. baseline), paired with a post-`expm1` Jensen mean scalar (`α = 1.0723`) for expected-revenue forecasting.
 4. **Distribution-Free Multiplicative Conformal Uncertainty:** Calibrate log-space absolute residuals (`q80 = 0.413`, `q90 = 0.557`) so prediction intervals stay strictly positive and scale proportionally from Budget to Luxury tiers (**`80.96%`** / **`90.58%`** verified Test coverage; **`27/32`** boroughs inside `[85%–95%]`).
-5. **Single-Code-Path Production Parity & Zero-Build Studio:** Share identical feature engineering (`src/features.py`) between research notebooks and FastAPI serving, verified bit-for-bit (**`£0.000000` max drift** across 25 sealed golden vectors) and surfaced through a zero-build 5-tab Leaflet + Apache ECharts web application packaged in a slim Docker container.
+5. **Single-Code-Path Production Parity & Live Cloud Runtime:** Share identical feature engineering (`src/features.py`) between research notebooks and FastAPI serving, verified bit-for-bit (**`£0.000000` max drift** across 25 sealed golden vectors), deployed live on **FastAPI Cloud** with Linux OpenMP runtime hardening, and packaged in a slim Docker container.
 
 ---
 
@@ -40,13 +43,15 @@ The codebase enforces strict separation of concerns across five modular layers: 
 ```text
 London-RentPulse-ML/
 ├── app/
-│   ├── api.py                             # FastAPI entry point, Pydantic contracts, inference & static mount
+│   ├── __init__.py                        # Python package marker for FastAPI Cloud auto-discovery
+│   ├── api.py                             # FastAPI entry point, Linux OpenMP bootstrap, routes & SPA mount
 │   └── static/
 │       ├── index.html                     # 5-tab dark Obsidian-Crimson SPA (Map, Studio, What-If, Analytics, Guide)
 │       ├── styles.css                     # Glassmorphism, cursor spotlight & ROG crimson-teal-ochre-steel theme
 │       ├── app.js                         # Leaflet Dark OSM GeoJSON choropleth & Apache ECharts engine
 │       └── assets/
-│           └── MR_logo_clean.png          # High-resolution MR branding crest
+│           ├── MR_logo_clean.png          # High-resolution MR branding crest
+│           └── screenshots/               # 7 live production UI & Swagger API verification captures
 ├── models/
 │   ├── london_rentpulse_champion.joblib   # Serialized 3-engine GBDT ensemble + Stage E feature pipeline
 │   ├── borough_context_lookup.json        # Official ONS 2025 & MPS 12m crime lookup for 32 boroughs
@@ -56,6 +61,7 @@ London-RentPulse-ML/
 ├── notebooks/
 │   └── london_price_crime_ml.ipynb        # Complete 5-phase EDA, ablation, tournament & one-time unsealing audit
 ├── src/
+│   ├── __init__.py                        # Core ML package marker
 │   ├── data_merger.py                     # Deterministic multi-source Airbnb + MPS + ONS ingestion pipeline
 │   ├── features.py                        # LondonFeatureEngineer, FoldQuantileClipper, LONDON_LANDMARKS & regexes
 │   ├── inference.py                       # Production RentPulseEngine, conformal intervals & What-If simulator
@@ -63,11 +69,12 @@ London-RentPulse-ML/
 ├── tests/
 │   └── test_api.py                        # Automated pytest suite verifying API, parity, monotonicity & What-If
 ├── images/                                # 15 publication-grade EDA, CV, conformal & explainability figures
+├── .python-version                        # Pins Python 3.13 for FastAPI Cloud uv builder & binary wheels
 ├── .dockerignore                          # Excludes .venv/, data/, notebooks/ & caches from container builds
-├── .gitignore                             # Keeps GitHub repo lean (~17 MB) by excluding raw datasets & .venv/
+├── .gitignore                             # Keeps GitHub repo lean by excluding raw datasets & .venv/
 ├── Dockerfile                             # Python 3.13-slim production container with libgomp1 (port 7860)
-├── requirements.txt                       # Exact version-pinned runtime dependencies matching serialized joblib
-├── README.md                              # Project overview, executive metrics & quickstart guide
+├── requirements.txt                       # Exact version-pinned dependencies (fastapi[standard])
+├── README.md                              # Project overview, live links & visual tour
 └── TECHNICAL_REPORT.md                    # Deep-dive engineering report (this document)
 ```
 
@@ -272,9 +279,23 @@ Rather than approximating host upgrades with static linear coefficients that ign
   <img src="images/15_local_shapley_and_counterfactual_pricing.png" alt="Local Shapley and Counterfactual Pricing" width="95%" />
 </p>
 
+### 6.4 Live Production Forensics Interface Verification
+
+All holdout metrics, 7-domain permutation importances, price-tier conformal calibrations, and model leaderboard rankings above are served directly from `GET /analytics` inside the live production **Analytics & Forensics** module:
+
+<p align="center">
+  <img src="app/static/assets/screenshots/04_analytics_forensics.png" alt="Live Production Analytics Forensics & Conformal Calibration" width="95%" />
+</p>
+
+<p align="center">
+  <img src="app/static/assets/screenshots/05_analytics_leaderboard.png" alt="Live Production Top-10 Predictors & Sealed Holdout Leaderboard" width="95%" />
+</p>
+
 ---
 
-## 🧪 7. Automated Verification & Production Parity Architecture (`tests/test_api.py`)
+## 🧪 7. Automated Verification, Live OpenAPI Contract & Cloud Runtime Hardening
+
+### 7.1 Automated Parity Test Suite (`tests/test_api.py`)
 
 A persistent risk in ML deployment is **training-serving skew**, where slight preprocessing discrepancies or library version mismatches silently corrupt live API predictions. `tests/test_api.py` enforces automated regression protection through FastAPI's `TestClient` (**`3 passed` in `~4.3s`**):
 
@@ -284,18 +305,35 @@ A persistent risk in ML deployment is **training-serving skew**, where slight pr
 | `test_golden_vectors_exact_parity` | Replays **25 frozen sealed Test vectors** (`models/golden_test_vectors.json`) through live `POST /predict` and asserts **bit-for-bit equality (`£0.000000` max drift)** against offline notebook predictions |
 | `test_predict_monotonicity_and_what_if` | Verifies economic sanity constraints (larger/higher-tier configurations and valid conformal ordering `PI90_lo ≤ PI80_lo ≤ Median ≤ PI80_hi ≤ PI90_hi`) plus end-to-end `POST /what-if` counterfactual execution |
 
-### Key Production Engineering Patterns
+### 7.2 Production Cloud Deployment & Linux Runtime Hardening (FastAPI Cloud)
+
+Deploying a multi-engine GBDT stack (`XGBoost + CatBoost + LightGBM`) onto a managed, minimal Linux PaaS (`https://london-rentpulse-ml.fastapicloud.dev`) exposed four concrete MLOps runtime boundaries that were systematically diagnosed from container build/runtime logs and resolved cleanly in source control:
+
+| Cloud Deployment Boundary | Root Cause Observed in Container Logs | Production Engineering Fix |
+| :--- | :--- | :--- |
+| **Python Interpreter Drift** | `uv` builder defaulted to `CPython 3.15.2`, where `catboost==1.2.10` lacked prebuilt Linux wheels and triggered a failing `CMake`/`Ninja` source build | Added `.python-version` (`3.13`) in repository root to pin `CPython 3.13` matching the exact serialization environment |
+| **Managed CLI Entrypoint** | FastAPI Cloud executes `fastapi run` in production; base `fastapi` package omitted `fastapi-cli` (`RuntimeError: install fastapi[standard]`) | Upgraded `requirements.txt` to `fastapi[standard]==0.165.0` while keeping all ML package versions strictly pinned |
+| **Package Auto-Discovery & `sys.path`** | Without package markers, `fastapi run` resolved `/app/app` as working root, causing `ModuleNotFoundError: No module named 'src'` | Added `app/__init__.py` and `src/__init__.py` alongside a deterministic `_ROOT_DIR` `sys.path` guard at the top of `app/api.py` |
+| **Missing System OpenMP (`libgomp.so.1`)** | Minimal Linux container lacked system `libgomp1`, causing `OSError: libgomp.so.1` when unpickling `LightGBM` inside `RentPulseEngine()` | Configured `LD_LIBRARY_PATH=/tmp` and implemented `_ensure_libgomp()` in `app/api.py` to symlink the `libgomp` shared object bundled inside `scikit-learn` to `/tmp/libgomp.so.1` prior to model import |
+
+### 7.3 Live OpenAPI 3.1 Contract & Key Production Patterns
+
+The deployed API automatically exposes validated Pydantic v2 schemas and interactive try-it-out endpoints at **[`https://london-rentpulse-ml.fastapicloud.dev/docs`](https://london-rentpulse-ml.fastapicloud.dev/docs)**:
+
+<p align="center">
+  <img src="app/static/assets/screenshots/07_api_swagger_docs.png" alt="Live Production FastAPI OpenAPI 3.1 Swagger UI" width="95%" />
+</p>
 
 - **Deterministic Precomputed Analytics (`src/build_dashboard_data.py`):** Offline-scores all 32 boroughs across 3 standardized benchmarks (`Private Room`, `1-Bed Flat`, `3-Bed Luxury`) and simplifies GeoJSON polygon geometries into a single `392.8 KB` `models/dashboard_analytics.json` file for instantaneous `60 fps` map rendering.
-- **Exact Dependency Pinning (`requirements.txt`):** All 12 runtime packages (`fastapi==0.165.0`, `scikit-learn==1.9.1`, `xgboost==3.4.1`, `lightgbm==4.7.0`, `catboost==1.2.10`, `pandas==3.1.2`, `numpy==2.5.5`, `joblib==1.6.0`) are version-locked to the exact serialization environment of `london_rentpulse_champion.joblib`.
+- **Exact Dependency Pinning (`requirements.txt`):** All 12 runtime packages (`fastapi[standard]==0.165.0`, `scikit-learn==1.9.1`, `xgboost==3.4.1`, `lightgbm==4.7.0`, `catboost==1.2.10`, `pandas==3.1.2`, `numpy==2.5.5`, `joblib==1.6.0`) are version-locked to the exact serialization environment of `london_rentpulse_champion.joblib`.
 - **Zero-Build Static SPA (`app/static/`):** Authoring vanilla HTML5/CSS3/JS with Leaflet Dark OSM and Apache ECharts eliminates Node.js build chains while keeping container image layers compact and deployment instantaneous.
 
 ---
 
-## ⚠️ 8. Trade-offs, Limitations & Cloud Deployment Readiness
+## ⚠️ 8. Trade-offs, Limitations & Container Portability
 
 > [!IMPORTANT]
-> **Containerized Deployment & Runtime Environment:** The production `Dockerfile` targets **`python:3.13-slim`** on port **`7860`** (native compatibility with Hugging Face Spaces and cloud PaaS hosts) and explicitly installs **`libgomp1`** so compiled OpenMP threads in LightGBM and XGBoost execute cleanly on minimal Linux images. Because the ensemble artifact (`models/london_rentpulse_champion.joblib`) is loaded into memory once at FastAPI startup, cold-start initialization takes a few seconds while subsequent `/predict` calls execute in under **`50 ms`**.
+> **Dual-Target Production Portability (FastAPI Cloud + Docker):** Alongside the live **FastAPI Cloud** deployment (`https://london-rentpulse-ml.fastapicloud.dev`), the repository ships a portable production `Dockerfile` targeting **`python:3.13-slim`** on port **`7860`** with explicit `libgomp1` installation for self-hosted Linux servers or Hugging Face Spaces. Because the 3-engine ensemble artifact (`models/london_rentpulse_champion.joblib`) is loaded into memory once at FastAPI startup, cold-start initialization completes in ~2–3 seconds while live cloud `/predict` responses return in **`~240 ms` end-to-end** (sub-`50 ms` server compute).
 
 Additional engineering trade-offs and future roadmap items documented transparently:
 

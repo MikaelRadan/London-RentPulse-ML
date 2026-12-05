@@ -6,19 +6,26 @@
 
 **End-to-end production machine learning system and bespoke FastAPI geospatial studio unifying 58,971 London Airbnb listings, Metropolitan Police (MPS) 12-month crime records, and ONS 2025 borough demographics under a strictly zero-leakage 3-Engine GBDT ensemble and distribution-free conformal uncertainty engine.**
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-FastAPI%20Cloud-10B981?style=flat&logo=fastapi&logoColor=white)](https://london-rentpulse-ml.fastapicloud.dev)
 [![Python](https://img.shields.io/badge/Python-3.13-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-REST%20%2B%20UI-009688?style=flat&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-REST%20%2B%20UI-009688?style=flat&logo=fastapi&logoColor=white)](https://london-rentpulse-ml.fastapicloud.dev/docs)
 [![GBDT](https://img.shields.io/badge/Ensemble-XGB%20%2B%20CAT%20%2B%20LGB-9B0E27?style=flat)](#sealed-holdout-model-leaderboard)
 [![Conformal](https://img.shields.io/badge/Conformal%20PI-90.6%25%20Verified-2E739B?style=flat)](#conformal-uncertainty--32-borough-fairness)
 [![ECharts](https://img.shields.io/badge/Leaflet%20%2B%20ECharts-Interactive-D49B35?style=flat)](#bespoke-5-module-web-studio)
 [![Pytest](https://img.shields.io/badge/Pytest-3%2F3%20Exact%20Parity-10B981?style=flat&logo=pytest&logoColor=white)](tests/test_api.py)
 [![Docker](https://img.shields.io/badge/Docker-Port%207860-2496ED?style=flat&logo=docker&logoColor=white)](Dockerfile)
 
-🚀 **Live Web Dashboard:** [London RentPulse ML — Interactive Geospatial Studio](https://<your-live-url>) *(Activated upon deployment)*
+🚀 **Live Web Dashboard:** [https://london-rentpulse-ml.fastapicloud.dev](https://london-rentpulse-ml.fastapicloud.dev)
 
-📘 **Interactive API Docs:** [Swagger UI Documentation (`/docs`)](https://<your-live-url>/docs) *(Activated upon deployment)*
+📘 **Interactive API Docs:** [Swagger UI Documentation (`/docs`)](https://london-rentpulse-ml.fastapicloud.dev/docs)
 
 📄 **Deep-Dive Documentation:** [Engineering & ML Technical Report (`TECHNICAL_REPORT.md`)](TECHNICAL_REPORT.md)
+
+<p align="center">
+  <a href="[https://london-rentpulse-ml.fastapicloud.dev](https://london-rentpulse-ml.fastapicloud.dev)" target="_blank">
+    <img src="app/static/assets/screenshots/01_live_map.png" alt="London RentPulse ML — Live 32-Borough Geospatial Map" width="100%" />
+  </a>
+</p>
 
 ---
 
@@ -32,7 +39,7 @@
 | **3-Engine Simplex GBDT Ensemble** | Log-space weighted blend (**`44% XGBoost + 36% CatBoost + 20% LightGBM`**) achieving **`£108.15` Sealed Test RMSE** (`-38.3%` vs. Dummy baseline, beating its own `£116.62` 5-Fold CV) plus Jensen mean calibration (`α = 1.0723`) |
 | **Distribution-Free Conformal Bands** | Scale-adaptive multiplicative log-space intervals (`q80 = 0.413`, `q90 = 0.557`) hitting **`80.96%`** and **`90.58%`** verified Test coverage across Budget to Luxury tiers and **`27/32`** boroughs inside `[85%–95%]` |
 | **Bespoke 5-Tab Dark Studio** | Zero-build FastAPI + Leaflet Dark OSM GeoJSON + Apache ECharts SPA featuring **Live Map**, **Price Studio**, **What-If Lab**, **Analytics & Forensics**, and an interactive **Field Manual Guide** |
-| **Exact Parity & Safety Guardrails** | Automated **`pytest`** suite (**`3/3 passed`**) verifying **bit-for-bit inference parity (`£0.000000` max drift across 25 golden Test vectors)**, SHA-256 locks, and automatic `Hotel room` variance advisories |
+| **Live Cloud Deployment & Parity** | Deployed live on **FastAPI Cloud** (Python `3.13` + Linux OpenMP runtime) with automated **`pytest`** CI (**`3/3 passed`**) verifying **bit-for-bit parity (`£0.000000` max drift across 25 golden Test vectors)** and SHA-256 locks |
 
 ---
 
@@ -78,6 +85,16 @@ Served directly by FastAPI with zero Node.js build overhead, the custom Obsidian
 | **⚔️ Analytics & Forensics** | Executive sparkline KPIs, 7-Domain out-of-sample permutation importance, price-tier conformal calibration chart, domain-synced Top-10 predictors, Sealed Test Leaderboard, and a searchable/sortable 32-borough audit ledger |
 | **📘 Guide** | Built-in Platform Field Manual with quick-jump module controls, 15-second operational workflows, exact statistical glossary, and transparent model safety boundaries |
 
+### 📸 Live Platform & API Visual Tour
+
+| 🎛️ Price Studio (Real-Time 3-Engine Inference) | 🚀 What-If Lab (Counterfactual ROI Simulator) |
+| :---: | :---: |
+| ![Price Studio](app/static/assets/screenshots/02_price_studio.png) | ![What-If Lab](app/static/assets/screenshots/03_what_if_lab.png) |
+| **⚔️ Analytics — Forensics & Conformal Calibration** | **🏆 Analytics — Top-10 Predictors & Holdout Leaderboard** |
+| ![Analytics Forensics](app/static/assets/screenshots/04_analytics_forensics.png) | ![Analytics Leaderboard](app/static/assets/screenshots/05_analytics_leaderboard.png) |
+| **📘 Platform Field Manual & Safety Guardrails** | **⚡ Live OpenAPI 3.1 / Swagger UI (`/docs`)** |
+| ![Platform Guide](app/static/assets/screenshots/06_platform_guide.png) | ![Swagger API Docs](app/static/assets/screenshots/07_api_swagger_docs.png) |
+
 ---
 
 ## 🏆 Sealed Holdout Model Leaderboard
@@ -110,8 +127,8 @@ Rather than symmetric additive intervals that break on skewed housing prices, re
 | **Luxury (`> £300`)** | 2,015 | 80.05% | 90.72% | `+0.72 pp` |
 | **Overall Sealed Test** | **11,757** | **80.96%** | **90.58%** | **`+0.58 pp`** |
 
-* **Spatial Equity Across London:** **27 of 32 boroughs** fall inside the strict `[85%–95%]` 90% coverage corridor (median borough coverage **`90.3%`**, median borough RMSLE **`0.3538`**).
-* **Global Explainability Signal:** Out-of-sample permutation testing on all `11,757` unseen-host listings ranks `Size & Capacity` (`+0.2746 ΔRMSLE`, `+£52.8`) and `Spatial & Landmarks` (`+0.0701 ΔRMSLE`, `+£17.7`) highest, with the engineered interaction `entire_home_x_accommodates` (`+0.0415 ΔRMSLE`) ranking **#1 across all 115 features** (`LightGBM–CatBoost Spearman r = 0.957`).
+- **Spatial Equity Across London:** **27 of 32 boroughs** fall inside the strict `[85%–95%]` 90% coverage corridor (median borough coverage **`90.3%`**, median borough RMSLE **`0.3538`**).
+- **Global Explainability Signal:** Out-of-sample permutation testing on all `11,757` unseen-host listings ranks `Size & Capacity` (`+0.2746 ΔRMSLE`, `+£52.8`) and `Spatial & Landmarks` (`+0.0701 ΔRMSLE`, `+£17.7`) highest, with the engineered interaction `entire_home_x_accommodates` (`+0.0415 ΔRMSLE`) ranking **#1 across all 115 features** (`LightGBM–CatBoost Spearman r = 0.957`).
 
 ---
 
@@ -170,7 +187,7 @@ Audits per-borough conformal coverage, RMSLE equity, and room-type error profile
 
 ## 🔌 Core API Endpoints
 
-Full interactive schemas and live try-it-out controls are exposed at **`/docs`** (Swagger UI) and **`/redoc`**:
+Full interactive schemas and live try-it-out controls are exposed at **[`/docs`](https://london-rentpulse-ml.fastapicloud.dev/docs)** (Swagger UI) and **[`/redoc`](https://london-rentpulse-ml.fastapicloud.dev/redoc)**:
 
 | Domain | Method & Endpoint | Description |
 | :--- | :--- | :--- |
@@ -184,10 +201,10 @@ Full interactive schemas and live try-it-out controls are exposed at **`/docs`**
 
 ## 🔬 Honest Methodological Limitations
 
-* **Cross-Sectional Snapshot vs. Dynamic Seasonality:** Inside Airbnb captures cross-sectional listed nightly rates rather than 365-day calendar elasticity (summer peaks, Wimbledon, or holiday demand surges). Predictions represent baseline market positioning rather than date-specific yield management.
-* **High-Variance `Hotel room` Tail (`n = 15` in Test):** Entire homes and Private rooms account for `>99%` of London inventory and calibrate tightly (`RMSE £72.77–£120.96`). Boutique `Hotel room` listings exhibit extreme price dispersion (`RMSE £486.22`); rather than hiding this failure mode, both the API and Price Studio trigger an explicit **`Model Advisory`** guardrail whenever `Hotel room` is selected.
-* **Unobserved Interior Aesthetics & Host Reputation Text:** Structured amenities and capacity explain the bulk of variance, yet interior design photography, natural lighting, and free-text review sentiment remain unobserved. Multimodal image/text embeddings are a natural next phase.
-* **Observational Counterfactuals (`POST /what-if`):** Simulated amenity and capacity uplifts reflect conditional market associations learned across `58,971` listings rather than randomized controlled trials; upgrade ROI should be read as directional market guidance alongside local renovation costs.
+- **Cross-Sectional Snapshot vs. Dynamic Seasonality:** Inside Airbnb captures cross-sectional listed nightly rates rather than 365-day calendar elasticity (summer peaks, Wimbledon, or holiday demand surges). Predictions represent baseline market positioning rather than date-specific yield management.
+- **High-Variance `Hotel room` Tail (`n = 15` in Test):** Entire homes and Private rooms account for `>99%` of London inventory and calibrate tightly (`RMSE £72.77–£120.96`). Boutique `Hotel room` listings exhibit extreme price dispersion (`RMSE £486.22`); rather than hiding this failure mode, both the API and Price Studio trigger an explicit **`Model Advisory`** guardrail whenever `Hotel room` is selected.
+- **Unobserved Interior Aesthetics & Host Reputation Text:** Structured amenities and capacity explain the bulk of variance, yet interior design photography, natural lighting, and free-text review sentiment remain unobserved. Multimodal image/text embeddings are a natural next phase.
+- **Observational Counterfactuals (`POST /what-if`):** Simulated amenity and capacity uplifts reflect conditional market associations learned across `58,971` listings rather than randomized controlled trials; upgrade ROI should be read as directional market guidance alongside local renovation costs.
 
 ---
 
@@ -196,13 +213,15 @@ Full interactive schemas and live try-it-out controls are exposed at **`/docs`**
 ```text
 London-RentPulse-ML/
 ├── app/
-│   ├── api.py                             # FastAPI entry point, inference routes & static SPA mount
+│   ├── __init__.py                        # Python package marker for FastAPI Cloud auto-discovery
+│   ├── api.py                             # FastAPI entry point, Linux OpenMP bootstrap & SPA mount
 │   └── static/
 │       ├── index.html                     # 5-tab dark Obsidian-Crimson web application
 │       ├── styles.css                     # Glassmorphism, cursor spotlight & ROG palette styling
 │       ├── app.js                         # Leaflet dark OSM GeoJSON map & Apache ECharts engine
 │       └── assets/
-│           └── MR_logo_clean.png          # High-resolution MR brand crest
+│           ├── MR_logo_clean.png          # High-resolution MR brand crest
+│           └── screenshots/               # 7 production UI & Swagger API screenshots
 ├── models/
 │   ├── london_rentpulse_champion.joblib   # Serialized 3-engine GBDT ensemble + Stage E pipeline
 │   ├── borough_context_lookup.json        # Official ONS 2025 & MPS 12m crime lookup (32 boroughs)
@@ -212,6 +231,7 @@ London-RentPulse-ML/
 ├── notebooks/
 │   └── london_price_crime_ml.ipynb        # End-to-end 5-phase research, ablation & unsealing audit
 ├── src/
+│   ├── __init__.py                        # Core ML package marker
 │   ├── features.py                        # LondonFeatureEngineer, FoldQuantileClipper & landmarks
 │   ├── inference.py                       # Production RentPulseEngine & What-If simulator
 │   ├── build_dashboard_data.py            # Deterministic analytics & GeoJSON builder
@@ -219,11 +239,12 @@ London-RentPulse-ML/
 ├── tests/
 │   └── test_api.py                        # Automated pytest suite (API + exact golden parity)
 ├── images/                                # 15 publication-grade EDA, CV & forensics figures
+├── .python-version                        # Pins Python 3.13 for FastAPI Cloud uv builder
 ├── .dockerignore                          # Slim Docker build context rules
 ├── .gitignore                             # Excludes .venv/, heavy raw data/, caches & OS junk
 ├── Dockerfile                             # Production Python 3.13-slim container (port 7860)
-├── requirements.txt                       # Exact version-pinned production dependencies
-├── README.md                              # Project overview, metrics & quickstart (this document)
+├── requirements.txt                       # Exact version-pinned dependencies (fastapi[standard])
+├── README.md                              # Project overview, live links & visual tour (this file)
 └── TECHNICAL_REPORT.md                    # Deep-dive engineering & ML methodology report
 ```
 
@@ -233,7 +254,7 @@ London-RentPulse-ML/
 
 ### 1. Local Setup (Python 3.13)
 ```bash
-git clone [https://github.com/MikaelRadan/London-RentPulse-ML.git](https://github.com/MikaelRadan/London-RentPulse-ML.git)
+git clone https://github.com/MikaelRadan/London-RentPulse-ML.git
 cd London-RentPulse-ML
 
 python -m venv .venv
@@ -245,16 +266,22 @@ python -m venv .venv
 pip install -r requirements.txt
 python -m uvicorn app.api:app --reload
 ```
-Open **`http://127.0.0.1:8000/`** for the interactive web dashboard or **`http://127.0.0.1:8000/docs`** for Swagger API documentation.
+Open **`[http://127.0.0.1:8000/](http://127.0.0.1:8000/)`** for the interactive web dashboard or **`[http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)`** for Swagger API documentation.
 
-### 2. Docker Deployment (Port `7860`)
+### 2. Cloud Production Deployment (FastAPI Cloud)
+Deployed directly from GitHub (`main` branch) to **[https://london-rentpulse-ml.fastapicloud.dev](https://london-rentpulse-ml.fastapicloud.dev)**:
+* `.python-version` pins **Python `3.13`** for prebuilt Linux wheels (`catboost`, `xgboost`, `lightgbm`).
+* `requirements.txt` includes `fastapi[standard]` for native production CLI execution (`app.api:app`).
+* `LD_LIBRARY_PATH=/tmp` paired with the startup OpenMP bootstrap in `app/api.py` symlinks the bundled `libgomp.so.1` so `LightGBM` runs cleanly inside minimal Linux containers.
+
+### 3. Docker Deployment (Port `7860`)
 ```bash
 docker build -t london-rentpulse-ml .
 docker run -p 7860:7860 london-rentpulse-ml
 ```
-Open **`http://127.0.0.1:7860/`**.
+Open **`[http://127.0.0.1:7860/](http://127.0.0.1:7860/)`**.
 
-### 3. Automated Verification (`pytest`)
+### 4. Automated Verification (`pytest`)
 ```bash
 python -m pytest -v
 ```
@@ -264,6 +291,6 @@ Runs **`tests/test_api.py`** (`3/3 passed`) validating `/health`, all 32 borough
 
 <div align="center">
   <img src="app/static/assets/MR_logo_clean.png" alt="MR Logo" width="52" />
-  <p>Engineered by <strong><a href="https://github.com/MikaelRadan">Mikael Radan</a></strong></p>
+  <p>Engineered by <strong><a href="[https://github.com/MikaelRadan](https://github.com/MikaelRadan)">Mikael Radan</a></strong></p>
   <p><em>Data Sources: Inside Airbnb (London) · Metropolitan Police Service (MPS) · Office for National Statistics (ONS UK)</em></p>
 </div>
